@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perumusan Teks Proklamasi</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Georgia, serif;
+  background:#0f172a;
+  color:white;
+  line-height:1.8;
+}
+
+header{
+  text-align:center;
+  padding:60px 20px;
+  background:linear-gradient(135deg,#991b1b,#7f1d1d);
+}
+
+header h1{
+  margin:0;
+  font-size:32px;
+}
+
+.credit{
+  margin-top:10px;
+  font-size:14px;
+  opacity:0.8;
+}
+
+.section{
+  padding:40px 20px;
+  max-width:900px;
+  margin:auto;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+}
+
+.section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2{
+  border-left:5px solid #dc2626;
+  padding-left:10px;
+}
+
+.proklamasi-box{
+  background:#1e293b;
+  padding:30px;
+  border-radius:10px;
+  font-size:20px;
+  white-space:pre-line;
+  min-height:160px;
+}
+
+.mute-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#dc2626;
+  border:none;
+  color:white;
+  padding:12px 16px;
+  border-radius:50px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+@media(max-width:600px){
+  header h1{font-size:24px;}
+  .proklamasi-box{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Perumusan Teks Proklamasi</h1>
+  <div class="credit">Dibuat oleh BRYAN ELGRAND</div>
+</header>
+
+<section class="section">
+<h2>Latar Belakang</h2>
+<p>
+Pasca menyerahnya Jepang pada 15 Agustus 1945, terjadi ketegangan antara golongan muda dan golongan tua. 
+Golongan muda mendesak agar kemerdekaan segera diproklamasikan tanpa campur tangan Jepang.
+</p>
+</section>
+
+<section class="section">
+<h2>Waktu & Tempat Perumusan</h2>
+<p>
+<b>Tanggal:</b> 16 Agustus 1945<br>
+<b>Waktu:</b> Sekitar pukul 23.00 WIB<br>
+<b>Tempat:</b> Rumah Laksamana Maeda, Jakarta
+</p>
+</section>
+
+<section class="section">
+<h2>Tokoh yang Terlibat</h2>
+<p>
+Ir. Soekarno, Drs. Mohammad Hatta, dan Ahmad Subardjo merumuskan teks. 
+Naskah diketik oleh Sayuti Melik dan disaksikan oleh Sukarni, BM Diah, serta Soediro.
+</p>
+</section>
+
+<section class="section">
+<h2>Tujuan Perumusan</h2>
+<p>
+Untuk menyatakan secara resmi kemerdekaan Indonesia kepada rakyat dan dunia internasional, 
+serta menegaskan bahwa kemerdekaan adalah hasil perjuangan bangsa Indonesia sendiri.
+</p>
+</section>
+
+<section class="section">
+<h2>Teks Proklamasi</h2>
+<div class="proklamasi-box" id="typewriter"></div>
+</section>
+
+<button class="mute-btn" id="muteBtn">🔊</button>
+
+<audio id="bgm" loop preload="auto">
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const bgm=document.getElementById("bgm");
+bgm.volume=0;
+
+function startAudio(){
+  bgm.play().then(()=>{ fadeInAudio(); }).catch(()=>{});
+  document.removeEventListener("touchstart", startAudio);
+  document.removeEventListener("click", startAudio);
+}
+
+function fadeInAudio(){
+  let vol=0;
+  const fade=setInterval(()=>{
+    if(vol<0.5){
+      vol+=0.01;
+      bgm.volume=vol;
+    }else{
+      clearInterval(fade);
+    }
+  },100);
+}
+
+document.addEventListener("touchstart", startAudio, { once:true });
+document.addEventListener("click", startAudio, { once:true });
+
+const sections=document.querySelectorAll('.section');
+window.addEventListener('scroll',()=>{
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight-100){
+      sec.classList.add('show');
+    }
+  });
+});
+
+const text=`Kami bangsa Indonesia dengan ini menyatakan kemerdekaan Indonesia.
+
+Hal-hal yang mengenai pemindahan kekuasaan dan lain-lain diselenggarakan
+dengan cara seksama dan dalam tempo yang sesingkat-singkatnya.
+
+Jakarta, 17 Agustus 1945
+Atas nama Bangsa Indonesia
+Soekarno - Hatta`;
+
+let i=0;
+function typeEffect(){
+  if(i<text.length){
+    document.getElementById("typewriter").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeEffect,40);
+  }
+}
+
+window.addEventListener("load",()=>{
+  setTimeout(typeEffect,1500);
+});
+
+document.getElementById("muteBtn").addEventListener("click",()=>{
+  if(bgm.muted){
+    bgm.muted=false;
+    muteBtn.textContent="🔊";
+  }else{
+    bgm.muted=true;
+    muteBtn.textContent="🔇";
+  }
+});
+</script>
+
+</body>
+</html>
+  }
+});
+</script>
+
+</body>
+</html>
